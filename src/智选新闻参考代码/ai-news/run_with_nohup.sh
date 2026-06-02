@@ -1,0 +1,1 @@
+nohup /root/.virtualenvs/ai_news/bin/python /root/pycharm_project/src/train.py   > nohup.out 2>&1 &

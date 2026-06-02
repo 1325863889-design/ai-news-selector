@@ -1,0 +1,40 @@
+./
+├── data/                   /原始数据集
+│   └── news.csv
+├── pretrained/             /预训练模型
+│   └── bart-base-chinese/
+├── rouge/                  /摘要评估指标
+│   ├── rouge.json
+│   └── rouge.py
+├── templates/              /网页模板
+│   └── index.html
+├── finetuned/              /模型参数存储路径
+├── common.py               /公共模块
+├── models_def.py           /模型定义
+├── preprocess.py           /数据预处理
+├── train.py                /模型训练
+├── main.py                 /主程序
+└── app.py                  /Web模块
+
+
+BartEncoder
+    输入
+        input_ids               输入 token 序列
+        attention_mask          注意力掩码
+    输出
+        last_hidden_state       最后一层编码器的输出
+        hidden_states           所有层的输出
+        attentions              所有层编码器自注意力的权重
+
+BartDecoder
+    输入
+        input_ids               解码器输入 token 序列
+        attention_mask          解码器注意力掩码(只需要提供 padding 掩码，因果掩码会自动构造)
+        encoder_hidden_states   最后一层编码器的输出
+        encoder_attention_mask  编码器的注意力掩码
+    输出
+        last_hidden_state       最后一层解码器输出
+        past_key_values         缓存的注意力 key value
+        hidden_states           所有层的输出
+        attentions              所有层解码器自注意力的权重
+        cross_attentions        所有层解码器交叉注意力的权重

@@ -1,0 +1,2 @@
+ai-news为使用带任务头模型的代码，并且使用huggingface当中的trainer模块进行训练
+ai-news-beam-search为使用不带任务头模型的代码，实现了束搜索，自己实现了train模块
